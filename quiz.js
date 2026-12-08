@@ -74,8 +74,7 @@ function getMaxIndices() {
     // using a global rather than a param since i'm lazy
     var maxIndices = [];
     var maxValue = 0; // scores can never be smaller than <num_of_questions>
-    // ignore 0, since that's always 0 (and is not a question)
-    for (var i = 1; i < scores.length; i++){
+    for (var i = 0; i < scores.length; i++){
         if (scores[i] > maxValue){
             maxIndices = [i];
             maxValue = scores[i];
