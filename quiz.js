@@ -99,7 +99,7 @@ function showResult(){
     maxIndices.forEach(element => {
         console.log("You are an", questions[element]['name'], "Angelfish"); // support altname soon:tm:
         const item = document.createElement("li");
-        item.innerHTML = questions[element]['name'] + " Angelfish";
+        item.innerHTML = questions[element]['name'] + " Angelfish (" + scores[element] + ")";
         list.appendChild(item);
     });
     result.appendChild(title);
