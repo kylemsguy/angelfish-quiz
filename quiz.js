@@ -79,7 +79,7 @@ function getMaxIndices() {
         if (scores[i] > maxValue){
             maxIndices = [i];
             maxValue = scores[i];
-        } else {
+        } else if (scores[i] == maxValue) {
             maxIndices.push(i);
         }
     }
