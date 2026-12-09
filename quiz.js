@@ -149,7 +149,7 @@ var questions = [
         "icon": "weird.png",
         "questions": [
             "I like saying strange or random things during Zuri's stream",
-            "I like to see others get confused or shocked by"
+            "I like to see others get confused or shocked by my comments"
         ],
         "description": "Says random things for no reason",
         "altname": "Strange"
