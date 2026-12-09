@@ -48,6 +48,7 @@ function advanceQuestion(){
         statusElement.innerHTML = "Please select a rating first.";
         return;
     }
+    statusElement.innerHTML = "";
     console.log('Current section:', currentSection);
     console.log('Current question:', currentQuestion);
     console.log('Selected rating:', value);
