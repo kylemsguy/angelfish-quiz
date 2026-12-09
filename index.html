@@ -1,59 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103d4a">
     <title>Which Angelfish are You?</title>
     <link rel="stylesheet" href="quiz.css">
 </head>
 
 <body>
-    <h1>Which Angelfish are You?</h1>
-    <div id="intro">
-        <h1>Instructions</h1>
-        <ol>
-            <li>This questionnaire contains 6 different sections</li>
-            <li>Each section contains 2 questions</li>
-            <li>Rate how you relate to each question from 1-5</li>
-            <li>Add up the two questions belonging to each section</li>
-            <li>The section with the highest score is your result!</li>
-        </ol>
-    </div>
-    <div id="status">&nbsp;</div>
-    <div id="section" hidden>
-        <div id="title" class="title">Placeholder Title</div>
-        <div id="question">What does your question look like?</div>
-        <fieldset id="rating">
-            <legend>Rating</legend>
+    <main class="quiz">
+        <header class="quiz-header">
+            <h1>Which <span>Angelfish</span> are You?</h1>
+        </header>
+        <div class="quiz-card">
+            <section id="intro" aria-labelledby="intro-title">
+                <h2 id="intro-title" tabindex="-1">Instructions</h2>
+                <ol class="instructions">
+                    <li>This questionnaire contains 6 different sections</li>
+                    <li>Each section contains 2 questions</li>
+                    <li>Rate how you relate to each question from 1-5</li>
+                    <li>Add up the two questions belonging to each section</li>
+                    <li>The section with the highest score is your result!</li>
+                </ol>
+            </section>
+            <section id="section" aria-labelledby="question" hidden>
+                <div class="progress-label">
+                    <p id="title" class="eyebrow"></p>
+                    <span id="question-count"></span>
+                </div>
+                <progress id="progress" value="0" max="12" aria-label="Quiz completion"></progress>
+                <h2 id="question" tabindex="-1"></h2>
+                <fieldset id="rating">
+                    <legend>How much does this sound like you?</legend>
 
-            <label>
-                <input type="radio" name="rating" value="1">
-                <span>1</span>
-            </label>
+                    <label>
+                        <input type="radio" name="rating" value="1">
+                        <span><strong>1</strong><small>Not at all</small></span>
+                    </label>
 
-            <label>
-                <input type="radio" name="rating" value="2">
-                <span>2</span>
-            </label>
+                    <label>
+                        <input type="radio" name="rating" value="2">
+                        <span><strong>2</strong><small>A little</small></span>
+                    </label>
 
-            <label>
-                <input type="radio" name="rating" value="3">
-                <span>3</span>
-            </label>
+                    <label>
+                        <input type="radio" name="rating" value="3">
+                        <span><strong>3</strong><small>Somewhat</small></span>
+                    </label>
 
-            <label>
-                <input type="radio" name="rating" value="4">
-                <span>4</span>
-            </label>
+                    <label>
+                        <input type="radio" name="rating" value="4">
+                        <span><strong>4</strong><small>Mostly</small></span>
+                    </label>
 
-            <label>
-                <input type="radio" name="rating" value="5">
-                <span>5</span>
-            </label>
-        </fieldset>
-        <img src="" id="angelfish-type-section">
-    </div>
-    <div id="result"></div>
-    <button id="next-button">Start</button>
+                    <label>
+                        <input type="radio" name="rating" value="5">
+                        <span><strong>5</strong><small>Very much</small></span>
+                    </label>
+                </fieldset>
+            </section>
+            <div id="result" hidden></div>
+            <p id="status" role="alert"></p>
+            <div class="quiz-actions">
+                <button id="next-button" type="button">Start quiz</button>
+                <span id="action-note">No wrong answers. Just your vibe.</span>
+            </div>
+        </div>
+        <footer>Original quiz by Zuri Fuyuki, for her Angelfishes.</footer>
+    </main>
     <script src="quiz.js"></script>
 </body>
 </html>
