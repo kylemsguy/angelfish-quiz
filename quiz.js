@@ -35,6 +35,9 @@ function loadQuestion(){
     document.getElementById("question-count").textContent = (answeredQuestions + 1) + " of " + totalQuestions;
     document.getElementById("progress").max = totalQuestions;
     document.getElementById("progress").value = answeredQuestions;
+    const icon = document.getElementById("angelfish-type-section");
+    icon.src = section.icon;
+    icon.alt = section.name + " Angelfish";
     document.getElementById("question").textContent = question;
     document.getElementById("next-button").textContent = answeredQuestions === totalQuestions - 1 ? "See my result" : "Next question";
     document.getElementById("question").focus();
@@ -115,6 +118,13 @@ function showResult(){
         const section = questions[element];
         const item = document.createElement("article");
         item.className = "match";
+        const icon = document.createElement("img");
+        icon.className = "angelfish-icon";
+        icon.src = section.icon;
+        icon.alt = section.name + " Angelfish";
+        icon.width = 216;
+        icon.height = 216;
+        const content = document.createElement("div");
         const name = document.createElement("h3");
         name.textContent = section.name + " Angelfish";
         const description = document.createElement("p");
@@ -122,7 +132,8 @@ function showResult(){
         const score = document.createElement("span");
         score.className = "score";
         score.textContent = scores[element] + " / " + section.questions.length * 5 + " points";
-        item.append(name, description, score);
+        content.append(name, description, score);
+        item.append(content, icon);
         list.appendChild(item);
     });
     result.appendChild(eyebrow);
@@ -172,7 +183,7 @@ function createAnswerSummary() {
 var questions = [
     {
         "name": "Neutral",
-        "icon": "neutral.png",
+        "icon": "icons/neutral.png",
         "questions": [
             "I always stay calm and rarely chat while watching Zuri's streams",
             "I don't react much while watching Zuri's streams"
@@ -181,7 +192,7 @@ var questions = [
     },
     {
         "name": "Sleepy",
-        "icon": "sleepy.png",
+        "icon": "icons/sleepy.png",
         "questions": [
             "Zuri's stream makes me feel cozy and relaxed",
             "Sometimes I fall asleep during Zuri's stream"
@@ -190,7 +201,7 @@ var questions = [
     },
     {
         "name": "Angry",
-        "icon": "angry.png",
+        "icon": "icons/angry.png",
         "questions": [
             "Sometimes I get annoyed while watching the way Zuri plays game",
             "I easily get frustrated if things happened unexpectedly"
@@ -199,7 +210,7 @@ var questions = [
     },
     {
         "name": "Timid",
-        "icon": "timid.png",
+        "icon": "icons/timid.png",
         "questions": [
             "I get scared easily, especially to jumpscares and loud noises",
             "I'm afraid of horror streams"
@@ -208,7 +219,7 @@ var questions = [
     },
     {
         "name": "Weird",
-        "icon": "weird.png",
+        "icon": "icons/weird.png",
         "questions": [
             "I like saying strange or random things during Zuri's stream",
             "I like to see others get confused or shocked by my comments"
@@ -218,7 +229,7 @@ var questions = [
     },
     {
         "name": "Chaotic",
-        "icon": "chaotic.png",
+        "icon": "icons/chaotic.png",
         "questions": [
             "I like to trick Zuri into doing risky and silly things",
             "I enjoy causing chaos in the chat"

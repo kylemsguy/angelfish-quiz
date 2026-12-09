@@ -24,6 +24,14 @@
                     <li>Add up the two questions belonging to each section</li>
                     <li>The section with the highest score is your result!</li>
                 </ol>
+                <ul class="intro-angelfish" aria-label="Angelfish personalities">
+                    <li><img src="icons/neutral.png" alt="Neutral Angelfish" width="64" height="64"></li>
+                    <li><img src="icons/sleepy.png" alt="Sleepy Angelfish" width="64" height="64"></li>
+                    <li><img src="icons/angry.png" alt="Angry Angelfish" width="64" height="64"></li>
+                    <li><img src="icons/timid.png" alt="Timid Angelfish" width="64" height="64"></li>
+                    <li><img src="icons/weird.png" alt="Weird Angelfish" width="64" height="64"></li>
+                    <li><img src="icons/chaotic.png" alt="Chaotic Angelfish" width="64" height="64"></li>
+                </ul>
             </section>
             <section id="section" aria-labelledby="question" hidden>
                 <div class="progress-label">
@@ -31,7 +39,10 @@
                     <span id="question-count"></span>
                 </div>
                 <progress id="progress" value="0" max="12" aria-label="Quiz completion"></progress>
-                <h2 id="question" tabindex="-1"></h2>
+                <div class="question-prompt">
+                    <h2 id="question" tabindex="-1"></h2>
+                    <img id="angelfish-type-section" class="angelfish-icon" alt="" width="216" height="216">
+                </div>
                 <fieldset id="rating">
                     <legend>How much does this sound like you?</legend>
 
@@ -68,7 +79,7 @@
                 <span id="action-note">No wrong answers. Just your vibe.</span>
             </div>
         </div>
-        <footer>Original quiz by Zuri Fuyuki, for her Angelfishes.</footer>
+        <footer><a href="https://www.youtube.com/watch?v=TqyCK1HyjUE">Original quiz</a> by <a href="https://www.youtube.com/@ZuriFuyuki">Zuri Fuyuki</a>, for her Angelfishes.</footer>
     </main>
     <script src="quiz.js"></script>
 </body>

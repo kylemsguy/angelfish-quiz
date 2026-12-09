@@ -108,11 +108,40 @@ p {
     margin-bottom: 4px;
 }
 
+#intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+}
+
+#intro > h2 {
+    grid-column: 1 / -1;
+}
+
 .instructions {
     font-size: 0.9rem;
     line-height: 1.8;
     margin: 0;
     padding-left: 24px;
+}
+
+.intro-angelfish {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    align-self: center;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.intro-angelfish img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 12px;
 }
 
 .progress-label {
@@ -153,8 +182,25 @@ progress::-moz-progress-bar {
     background: #34736f;
 }
 
+.question-prompt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+}
+
+.angelfish-icon {
+    display: block;
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
 #question {
-    min-height: 3.9em;
+    margin-bottom: 0;
+    min-width: 0;
 }
 
 fieldset {
@@ -278,6 +324,10 @@ button span {
 }
 
 .match {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
     padding: 22px;
     border-radius: 16px;
     background: #e6f1e8;
@@ -344,6 +394,25 @@ footer {
     padding: 28px 12px;
 }
 
+footer a {
+    color: #bde8cf;
+    text-decoration-color: #86b5aa;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+footer a:hover,
+footer a:focus-visible {
+    color: #fff;
+    text-decoration-color: currentColor;
+}
+
+footer a:focus-visible {
+    outline: 2px solid #bde8cf;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
 @media (max-width: 540px) {
     .quiz {
         width: min(100% - 24px, 780px);
@@ -357,6 +426,35 @@ footer {
 
     .quiz-facts {
         gap: 6px;
+    }
+
+    #intro {
+        column-gap: 16px;
+    }
+
+    .intro-angelfish {
+        grid-template-columns: repeat(2, 40px);
+        gap: 8px;
+    }
+
+    .intro-angelfish img {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+    }
+
+    .question-prompt,
+    .match {
+        gap: 12px;
+    }
+
+    .angelfish-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .match {
+        padding: 16px;
     }
 
     fieldset {
